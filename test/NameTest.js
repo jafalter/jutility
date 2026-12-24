@@ -47,8 +47,7 @@ describe("Tests for the Name Command", () => {
             "dogecoin"
         ];
         process.argv = mockv;
-        const result = await main();
-        assert(result.startsWith("USAGE"));
+        await assert.rejects(main(), /^Error: USAGE/);
     })
 
 });

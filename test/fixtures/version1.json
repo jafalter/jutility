@@ -1,0 +1,22 @@
+{
+  "encrypt": {
+    "key": "mBlk25rsddwiTwh94gFFn2K1bipnb3LT",
+    "iv": "dXmiCK31zz6c4dEU",
+    "plain": {
+      "top.txt": "top level",
+      "sub/a.txt": "first level",
+      "sub/deep/b.txt": "Grüße from the second level"
+    },
+    "encrypted": {
+      "top.txt": "029343bc6cd40cfe10",
+      "sub/a.txt": "109541ef749116fe0adb5b",
+      "sub/deep/b.txt": "318ef020c32e1fbb1acc588ea618a010d22c79c98a5fb24a1567303da0"
+    }
+  },
+  "encrypt2": {
+    "key": "2bbbed0fc6dfe6fe9617221ab2cfb492793fdaf74b716fcbd061cbc751305ed9",
+    "iv": "5e8e248eac045f247eb5d32cfc709070",
+    "plain": "encrypted with encrypt2",
+    "encrypted": "c5b98583e65f87ea52be8ec25188edcadfc1343dceabd7"
+  }
+}
