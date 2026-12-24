@@ -11,8 +11,7 @@ describe('Tests for the Passphrase Command', () => {
             "dogecoin"
         ];
         process.argv = mockv;
-        const result = await main();
-        assert(result.startsWith('USAGE'));
+        await assert.rejects(main(), /^Error: USAGE/);
     });
 
     it('Should execute a Passphrase Command but fail due to no length argument present', async () => {
@@ -22,8 +21,7 @@ describe('Tests for the Passphrase Command', () => {
             "passphrase",
         ];
         process.argv = mockv;
-        const result = await main();
-        assert(result.startsWith('USAGE'));
+        await assert.rejects(main(), /^Error: USAGE/);
     });
 
     it('Should execute a Passphrase Command but fail due to to much arguments specified', async () => {
@@ -35,8 +33,7 @@ describe('Tests for the Passphrase Command', () => {
             "Dogecoin"
         ];
         process.argv = mockv;
-        const result = await main();
-        assert(result.startsWith('USAGE'));
+        await assert.rejects(main(), /^Error: USAGE/);
     });
 
     it('Should execute a Passphrase Command and return a valid passphrase with 5 words', async () => {
@@ -49,5 +46,28 @@ describe('Tests for the Passphrase Command', () => {
         process.argv = mockv;
         const result = await main();
         assert(result.length > 0);
+    });
+});
+
+describe('Dictionaries', () => {
+    const Util = require('../lib/Util');
+    const fs = require('fs');
+
+    it('Should be read with any line ending', () => {
+        const original = fs.readFileSync;
+        try {
+            for( const eol of ["\n", "\r\n", "\r"] ) {
+                fs.readFileSync = () => ["eins", "zwei", ""].join(eol);
+                assert.deepStrictEqual(Util.readDictionary('x'), ["eins", "zwei"]);
+            }
+        } finally {
+            fs.readFileSync = original;
+        }
+    });
+
+    it('Should have readable last names', () => {
+        const names = Util.readDictionary('lnames.dic', 'utf16le');
+        assert(names.length > 80000);
+        assert(names.every(n => !n.includes("\0")));
     });
 });

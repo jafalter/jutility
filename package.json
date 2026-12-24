@@ -1,6 +1,6 @@
 {
   "name": "jutility",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Command line tool to generate secure passwords, passphrases, names and AES encrypt data",
   "main": "bin/cmd.js",
   "scripts": {
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Apfelmann/jutility.git"
+    "url": "git+https://github.com/jafalter/jutility.git"
   },
   "keywords": [
     "crypto",
@@ -22,19 +22,21 @@
   "author": "Jakob Abfalter",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Apfelmann/jutility/issues"
+    "url": "https://github.com/jafalter/jutility/issues"
   },
-  "homepage": "https://github.com/Apfelmann/jutility#readme",
-  "dependencies": {
-    "prompt": "^1.0.0",
-    "random-number-csprng": "^1.0.2",
-    "rimraf": "^2.6.2"
-  },
+  "homepage": "https://github.com/jafalter/jutility#readme",
   "bin": {
     "jutility": "./bin/cmd.js"
   },
   "devDependencies": {
-    "mocha": "^5.2.0",
-    "nyc": "^12.0.2"
-  }
+    "mocha": "^12.0.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "res"
+  ]
 }

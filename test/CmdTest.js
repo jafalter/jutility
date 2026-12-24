@@ -43,7 +43,6 @@ describe("General tests for the bin file", () => {
             "password"
         ];
         process.argv = mockv;
-        const result = await main();
-        assert(result.startsWith('USAGE'));
+        await assert.rejects(main(), /^Error: USAGE/);
     });
 });
